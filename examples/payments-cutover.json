@@ -1,0 +1,20 @@
+{
+  "horizon": ["2026-12-13T05:00Z", "2026-12-13T09:00Z"],
+  "teams": {
+    "database": [["2026-12-13T05:00Z", "2026-12-13T06:00Z"], ["2026-12-13T06:00Z", "2026-12-13T07:45Z"]],
+    "payments": [["2026-12-13T05:15Z", "2026-12-13T08:15Z"]],
+    "qa": [["2026-12-13T05:45Z", "2026-12-13T08:00Z"]]
+  },
+  "blackouts": {
+    "payment-gateway": [["2026-12-13T06:20Z", "2026-12-13T06:40Z"]]
+  },
+  "global_blackouts": [["2026-12-13T08:20Z", "2026-12-13T08:30Z"]],
+  "prerequisites": {
+    "snapshot": {"ready_at": "2026-12-13T05:20Z", "buffer_min": 20}
+  },
+  "phases": [
+    {"id": "prepare", "duration_min": 20, "teams": ["database"]},
+    {"id": "cutover", "duration_min": 35, "teams": ["database", "payments"], "resources": ["payment-gateway"], "requires": ["snapshot"]},
+    {"id": "verify", "duration_min": 15, "teams": ["qa", "payments"]}
+  ]
+}
